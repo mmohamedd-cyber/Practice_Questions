@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grade 6 Higher — Exam Revision</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F7F5F0;
+  --card: #FFFFFF;
+  --navy: #1B2A4A;
+  --steel: #3D5A80;
+  --sky: #89B0D0;
+  --warm: #E8E4DF;
+  --cream: #FAF8F5;
+  --mint: #5B8C5A;
+  --orange: #D4915E;
+  --purple: #7B5EA7;
+  --coral: #E07A5F;
+  --soft-black: #2C2C2C;
+  --mid-gray: #8A8580;
+  --light-gray: #D4D0CB;
+  --answer-bg: #EDF7ED;
+  --answer-border: #5B8C5A;
+  --shadow: 0 2px 12px rgba(27,42,74,0.08);
+  --shadow-lg: 0 8px 30px rgba(27,42,74,0.12);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--soft-black);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+.header {
+  background: var(--navy);
+  color: white;
+  padding: 2.5rem 2rem 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.header::before {
+  content: '';
+  position: absolute;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: radial-gradient(ellipse at 30% 50%, rgba(137,176,208,0.15) 0%, transparent 60%),
+              radial-gradient(ellipse at 70% 30%, rgba(123,94,167,0.1) 0%, transparent 50%);
+  pointer-events: none;
+}
+.header h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2.4rem;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  position: relative;
+  margin-bottom: 0.3rem;
+}
+.header p {
+  font-size: 1rem;
+  opacity: 0.7;
+  position: relative;
+}
+
+/* ── PROGRESS BAR ── */
+.progress-wrap {
+  background: var(--card);
+  padding: 1rem 2rem;
+  border-bottom: 1px solid var(--warm);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.progress-bar {
+  flex: 1;
+  height: 8px;
+  background: var(--warm);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--mint), var(--sky));
+  border-radius: 4px;
+  width: 0%;
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.progress-text {
+  font-size: 0.85rem;
+  color: var(--mid-gray);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* ── TOPIC SECTIONS ── */
+.container { max-width: 800px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+
+.topic-section {
+  margin-bottom: 2.5rem;
+  animation: fadeUp 0.5s ease both;
+}
+.topic-section:nth-child(2) { animation-delay: 0.05s; }
+.topic-section:nth-child(3) { animation-delay: 0.1s; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.topic-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+.topic-num {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'DM Serif Display', serif;
+  font-size: 1rem;
+  color: white;
+  flex-shrink: 0;
+}
+.topic-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.25rem;
+  color: var(--navy);
+}
+
+/* ── QUESTION CARDS ── */
+.q-card {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 0.75rem;
+  box-shadow: var(--shadow);
+  border-left: 4px solid var(--light-gray);
+  cursor: pointer;
+  transition: all 0.25s ease;
+  position: relative;
+}
+.q-card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-1px);
+}
+.q-card.revealed { border-left-color: var(--mint); }
+.q-card.revealed .answer-box { display: block; }
+.q-card.revealed .q-toggle { transform: rotate(180deg); color: var(--mint); }
+
+.q-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+.q-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: white;
+  background: var(--steel);
+  border-radius: 6px;
+  padding: 0.2rem 0.5rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.q-text {
+  flex: 1;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+.q-text b { color: var(--navy); }
+.q-toggle {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--cream);
+  border: 1px solid var(--warm);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+  color: var(--mid-gray);
+  margin-top: 2px;
+}
+.q-toggle svg { width: 14px; height: 14px; }
+
+.marks-tag {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--mid-gray);
+  background: var(--cream);
+  border-radius: 4px;
+  padding: 0.1rem 0.4rem;
+  margin-top: 0.5rem;
+}
+
+/* ── ANSWER BOX ── */
+.answer-box {
+  display: none;
+  margin-top: 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--answer-bg);
+  border-radius: 8px;
+  border: 1px solid rgba(91,140,90,0.2);
+  animation: slideDown 0.3s ease;
+}
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.answer-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--mint);
+  margin-bottom: 0.35rem;
+}
+.answer-content {
+  font-size: 0.95rem;
+  color: #2D5A2D;
+  line-height: 1.6;
+}
+.answer-content b { color: #1A4A1A; }
+.answer-working {
+  font-size: 0.82rem;
+  color: #557755;
+  margin-top: 0.4rem;
+  padding-top: 0.4rem;
+  border-top: 1px dashed rgba(91,140,90,0.3);
+  font-style: italic;
+}
+
+/* ── VISUAL ELEMENTS ── */
+.visual-wrap {
+  margin: 0.75rem 0 0.5rem;
+  display: flex;
+  justify-content: center;
+}
+.visual-wrap svg {
+  max-width: 100%;
+  height: auto;
+}
+.fdp-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.5rem 0;
+  font-size: 0.95rem;
+}
+.fdp-table th {
+  background: var(--navy);
+  color: white;
+  padding: 0.5rem 0.75rem;
+  font-weight: 500;
+  text-align: center;
+}
+.fdp-table td {
+  padding: 0.5rem 0.75rem;
+  text-align: center;
+  border: 1px solid var(--warm);
+  background: var(--cream);
+}
+.fdp-table .blank {
+  color: var(--light-gray);
+  font-style: italic;
+}
+.recipe-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.5rem 0;
+  font-size: 0.95rem;
+}
+.recipe-table th {
+  background: var(--steel);
+  color: white;
+  padding: 0.4rem 0.75rem;
+  font-weight: 500;
+  text-align: left;
+}
+.recipe-table td {
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--warm);
+  background: var(--cream);
+}
+
+/* ── REVEAL ALL BUTTON ── */
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 2rem 0;
+  flex-wrap: wrap;
+}
+.btn {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.65rem 1.5rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.btn-primary {
+  background: var(--navy);
+  color: white;
+}
+.btn-primary:hover { background: #243A5E; transform: translateY(-1px); }
+.btn-outline {
+  background: transparent;
+  color: var(--steel);
+  border: 2px solid var(--warm);
+}
+.btn-outline:hover { border-color: var(--steel); background: var(--cream); }
+
+/* ── SCORE FOOTER ── */
+.score-strip {
+  background: var(--card);
+  border-top: 1px solid var(--warm);
+  padding: 1.25rem 2rem;
+  text-align: center;
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  z-index: 100;
+  box-shadow: 0 -4px 20px rgba(0,0,0,0.06);
+}
+.score-strip span {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+/* ── COLOR THEMES PER TOPIC ── */
+.topic-1 .topic-num, .topic-1 .q-badge { background: #2A6B5E; }
+.topic-1 .q-card { border-left-color: #2A6B5E20; }
+.topic-1 .q-card.revealed { border-left-color: #2A6B5E; }
+
+.topic-2 .topic-num, .topic-2 .q-badge { background: var(--orange); }
+.topic-2 .q-card { border-left-color: #D4915E20; }
+.topic-2 .q-card.revealed { border-left-color: var(--orange); }
+
+.topic-3 .topic-num, .topic-3 .q-badge { background: var(--purple); }
+.topic-3 .q-card { border-left-color: #7B5EA720; }
+.topic-3 .q-card.revealed { border-left-color: var(--purple); }
+
+.topic-4 .topic-num, .topic-4 .q-badge { background: var(--coral); }
+.topic-4 .q-card { border-left-color: #E07A5F20; }
+.topic-4 .q-card.revealed { border-left-color: var(--coral); }
+
+.topic-5 .topic-num, .topic-5 .q-badge { background: #3D7EAA; }
+.topic-5 .q-card { border-left-color: #3D7EAA20; }
+.topic-5 .q-card.revealed { border-left-color: #3D7EAA; }
+
+.topic-6 .topic-num, .topic-6 .q-badge { background: #8B6F47; }
+.topic-6 .q-card { border-left-color: #8B6F4720; }
+.topic-6 .q-card.revealed { border-left-color: #8B6F47; }
+
+.topic-7 .topic-num, .topic-7 .q-badge { background: #5E7B8C; }
+.topic-7 .q-card { border-left-color: #5E7B8C20; }
+.topic-7 .q-card.revealed { border-left-color: #5E7B8C; }
+
+.topic-8 .topic-num, .topic-8 .q-badge { background: #7A5C8C; }
+.topic-8 .q-card { border-left-color: #7A5C8C20; }
+.topic-8 .q-card.revealed { border-left-color: #7A5C8C; }
+
+.topic-9 .topic-num, .topic-9 .q-badge { background: #4A7C6B; }
+.topic-9 .q-card { border-left-color: #4A7C6B20; }
+.topic-9 .q-card.revealed { border-left-color: #4A7C6B; }
+
+.topic-10 .topic-num, .topic-10 .q-badge { background: #6B4A7C; }
+.topic-10 .q-card { border-left-color: #6B4A7C20; }
+.topic-10 .q-card.revealed { border-left-color: #6B4A7C; }
+
+@media print {
+  .progress-wrap, .controls, .score-strip, .q-toggle { display: none; }
+  .answer-box { display: block !important; }
+  .q-card { break-inside: avoid; box-shadow: none; border: 1px solid #ddd; }
+}
+@media (max-width: 600px) {
+  .header h1 { font-size: 1.8rem; }
+  .container { padding: 1rem 0.75rem 5rem; }
+  .q-card { padding: 1rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Grade 6 — Exam Revision</h1>
+  <p>Higher Set · 30 Questions · Click any question to reveal the answer</p>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="progress-text" id="progressText">0 / 30 revealed</div>
+</div>
+
+<div class="container">
+
+<!-- ════ TOPIC 1: EQUIVALENT FRACTIONS ════ -->
+<div class="topic-section topic-1">
+  <div class="topic-header">
+    <div class="topic-num">1</div>
+    <div class="topic-title">Equivalent Fractions &amp; Simplifying</div>
+  </div>
+
+  <div class="q-card" onclick="toggleAnswer(this)">
+    <div class="q-top">
+      <span class="q-badge">Q1</span>
+      <div class="q-text">
+        Simplify fully: &nbsp; a) <b>48/60</b> &nbsp;&nbsp; b) <b>84/126</b>
+        <div class="marks-tag">2 marks</div>
+      </div>
+      <div class="q-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+    </div>
+    <div class="answer-box">
+      <div class="answer-label">Answer</div>
+      <div class="answer-content"><b>a) 4/5</b> &nbsp;&nbsp; <b>b) 2/3</b></div>
+      <div class="answer-working">a) HCF(48,60) = 12 → 48÷12 / 60÷12 = 4/5 &nbsp;|&nbsp; b) HCF(84,126) = 42 → 84÷42 / 126÷42 = 2/3</div>
+    </div>
+  </div>
+
+  <div class="q-card" onclick="toggleAnswer(this)">
+    <div class="q-top">
+      <span class="q-badge">Q2</span>
+      <div class="q-text">
+        A fraction in its simplest form is <b>5/9</b>. The sum of the numerator and denominator of the original fraction is <b>98</b>.<br>Find the original fraction.
+        <div class="marks-tag">3 marks</div>
+      </div>
+      <div class="q-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+    </div>
+    <div class="answer-box">
+      <div class="answer-label">Answer</div>
+      <div class="answer-content"><b>35/63</b></div>
+      <div class="answer-working">5k + 9k = 98 → 14k = 98 → k = 7. So numerator = 35, denominator = 63. Check: 35/63 = 5/9 ✓</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ TOPIC 2: MIXED & IMPROPER ════ -->
+<div class="topic-section topic-2">
+  <div class="topic-header">
+    <div class="topic-num">2</div>
+    <div class="topic-title">Mixed &amp; Improper Fractions</div>
+  </div>
+
+  <div class="q-card" onclick="toggleAnswer(this)">
+    <div class="q-top">
+      <span class="q-badge">Q3</span>
+      <div class="q-text">
+        Convert to mixed numbers: &nbsp; a) <b>47/6</b> &nbsp;&nbsp; b) <b>100/9</b>
+        <div class="marks-tag">2 marks</div>
+      </div>
+      <div class="q-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+    </div>
+    <div class="answer-box">
+      <div class="answer-label">Answer</div>
+      <div class="answer-content"><b>a) 7 ⁵⁄₆</b> &nbsp;&nbsp; <b>b) 11 ¹⁄₉</b></div>
+      <div class="answer-working">a) 47 ÷ 6 = 7 remainder 5 &nbsp;|&nbsp; b) 100 ÷ 9 = 11 remainder 1</div>
+    </div>
+  </div>
+
+  <div class="q-card" onclick="toggleAnswer(this)">
+    <div class="q-top">
+      <span class="q-badge">Q4</span>
+      <div class="q-text">
+        Place in order from smallest to largest:<br><br>
+        &nbsp;&nbsp; <b>3 ²⁄₅</b> &nbsp;&nbsp;&nbsp; <b>17/5</b> &nbsp;&nbsp;&nbsp; <b>3.35</b> &nbsp;&nbsp;&nbsp; <b>10/3</b>
+        <div class="marks-tag">3 marks</div>
+      </div>
+      <div class="q-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+    </div>
+    <div class="answer-box">
+      <div class="answer-label">Answer</div>
+      <div class="answer-content"><b>10/3 &nbsp; → &nbsp; 3.35 &nbsp; → &nbsp; 3 ²⁄₅ = 17/5</b></div>
+      <div class="answer-working">Convert all: 10/3 = 3.333…, 3.35, 3²⁄₅ = 3.4, 17/5 = 3.4. Note: 3²⁄₅ and 17/5 are equal (both 3.4)</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ TOPIC 3: FDP ════ -->
+<div class="topic-section topic-3">
+  <div class="topic-header">
+    <div class="topic-num">3</div>
+    <div class="topic-title">Fractions, Decimals &amp; Percentages</div>
+  </div>
+
+  <div class="q-card" onclick="toggleAnswer(this)">
+    <div class="q-top">
+      <span class="q-badge">Q5</span>
+      <div class="q-text">
+        Complete the table:
+        <table class="fdp-table">
+          <tr><th>Fraction</th><th>Decimal</th><th>Percentage</th></tr>
+          <tr><td>3/8</td><td class="blank">?</td><td class="blank">?</td></tr>
+          <tr><td class="blank">?</td><td>0.35</td><td class="blank">?</td></tr>
+          <tr><td class="blank">?</td><td class="blank">?</td><td>12.5%</td></tr>
+        </table>
+        <div class="marks-tag">3 marks</div>
+      </div>
+      <div class="q-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+    </div>
+    <div class="answer-box">
+      <div class="answer-label">Answer</div>
+      <div class="answer-content">
+        <table class="fdp-table">
+          <tr><th>Fraction</th><th>Decimal</th><th>Percentage</th></tr>
+          <tr><td>3/8</td><td><b>0.375</b></td><td><b>37.5%</b></td></tr>
+          <tr><td><b>7/20</b></td><td>0.35</td><td><b>35%</b></td></tr>
+          <tr><td><b>1/8</b></td><td><b>0.125</b></td><td>12.5%</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" onclick="toggleAnswer(this)">
+    <div class="q-top">
+      <span class="q-badge">Q6</span>
+      <div class="q-text">
+        A laptop costs <b>£850</b>. It is reduced by <b>15%</b> in a sale.<br>
+        a) What is the sale price?<br>
+        b) After the sale, the price increases by 15%. Is the new price £850? Show why or why not.
+        <div class="marks-tag">4 marks</div>
+      </div>
+      <div class="q-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+    </div>
+    <div class="answer-box">
+      <div class="answer-label">Answer</div>
+      <div class="answer-content">
+        <b>a) £722.50</b><br>
+        <b>b) No — new price = £831.88</b>
+      </div>
+      <div class="answer-working">a) 15% of 850 = £127.50 → 850 − 127.50 = £722.50<br>b) 15% of 722.50 = £108.38 → 722.50 + 108.38 = £830.88 ≠ £850. The 15% increase is applied to a smaller amount.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ TOPIC 4: FRACTIONS OF AMOUNTS ════ -->
+<div class="topic-section topic-4">
+  <div class="topic-header">
+    <div class="topic-num">4</div>
+    <div class="topic-title">Fractions of Amounts</div>
+  </div>
+
+  <div class="q-card" onclick="toggleAnswer(this)">
+    <div class="q-top">
+      <span class="q-badge">Q7</span>
+      <div class="q-text">
+        Find: &nbsp; a) <b>⁵⁄₈ of £264</b> &nbsp;&nbsp; b) <b>⁷⁄₁₂ of £396</b>
+        <div class="marks-tag">4 marks</div>
+      </div>
+      <div class="q-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+    </div>
+    <div class="answer-box">
+      <div class="answer-label">Answer</div>
+      <div class="answer-content"><b>a) £165</b> &nbsp;&nbsp; <b>b) £231</b></div>
+      <div class="answer-working">a) 264 ÷ 8 = 33, then 33 × 5 = 165 &nbsp;|&nbsp; b) 396 ÷ 12 = 33, then 33 × 7 = 231</div>
+    </div>
+  </div>
+
+  <div class="q-card" onclick="toggleAnswer(this)">
+    <div class="q-top">
+      <span class="q-badge">Q8</span>
+      <div class="q-text">
+        After spending <b>²⁄₅</b> of his money on trainers and <b>¹⁄₃</b> on a jacket, Kai has <b>£52</b> left.<br>How much money did he start with?
+        <div class="marks-tag">4 marks</div>
+      </div>
+      <div class="q-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+    </div>
+    <div class="answer-box">
+      <div class="answer-label">Answer</div>
+      <div class="answer-content"><b>£195</b></div>
+      <div class="answer-working">²⁄₅ + ¹⁄₃ = ⁶⁄₁₅ + ⁵⁄₁₅ = ¹¹⁄₁₅ spent → ⁴⁄₁₅ remaining. ⁴⁄₁₅ = £52 → ¹⁄₁₅ = £13 → total = 15 × 13 = £195</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ TOPIC 5: PROBABILITY ════ -->
+<div class="topic-section topic-5">
+  <div class="topic-header">
+    <div class="topic-num">5</div>
+    <div class="topic-title">Probability</div>
+  </div>
+
+  <div class="q-card" onclick="toggleAnswer(this)">
+    <div class="q-top">
+      <span class="q-badge">Q9</span>
+      <div class="q-text">
+        A bag contains coloured counters as shown:
+        <div class="visual-wrap">
+          <svg viewBox="0 0 360 100" width="360" height="100">
+            <rect x="0" y="0" width="360" height="100" rx="10" fill="#f0f4f8"/>
+            <!-- Red -->
+            <circle cx="30" cy="50" r="16" fill="#E07A5F"/><circle cx="65" cy="50" r="16" fill="#E07A5F"/><circle cx="100" cy="50" r="16" fill="#E07A5F"/><circle cx="135" cy="50" r="16" fill="#E07A5F"/><circle cx="170" cy="50" r="16" fill="#E07A5F"/>
+            <!-- Blue -->
+            <circle cx="210" cy="50" r="16" fill="#3D7EAA"/><circle cx="245" cy="50" r="16" fill="#3D7EAA"/><circle cx="280" cy="50" r="16" fill="#3D7EAA"/>
+            <!-- Green -->
+            <circle cx="318" cy="50" r="16" fill="#5B8C5A"/><circle cx="343" cy="35" r="14" fill="#5B8C5A"/>
+            <!-- Labels -->
+            <text x="100" y="90" font-family="DM Sans" font-size="11" fill="#666" text-anchor="middle">5 Red</text>
+            <text x="245" y="90" font-family="DM Sans" font-size="11" fill="#666" text-anchor="middle">3 Blue</text>
+            <text x="330" y="90" font-family="DM Sans" font-size="11" fill="#666" text-anchor="middle">2 Green</text>
+          </svg>
+        </div>
+        a) P(blue) &nbsp;&nbsp; b) P(not red) &nbsp;&nbsp; c) P(red or green)
+        <div class="marks-tag">3 marks</div>
+      </div>
+      <div class="q-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+    </div>
+    <div class="answer-box">
+      <div class="answer-label">Answer</div>
+      <div class="answer-content"><b>a) 3/10</b> &nbsp;&nbsp; <b>b) 5/10 = 1/2</b> &nbsp;&nbsp; <b>c) 7/10</b></div>
+      <div class="answer-working">Total = 10. a) 3/10 &nbsp;|&nbsp; b) (3+2)/10 = 5/10 = 1/2 &nbsp;|&nbsp; c) (5+2)/10 = 7/10</div>
+    </div>
+  </div>
+
+  <div class="q-card" onclick="toggleAnswer(this)">
+    <div class="q-top">
+      <span class="q-badge">Q10</span>
+      <div class="q-text">
+        A counter is picked from the bag above and <b>not replaced</b>. It is red.<br>
+        What is the probability that the next counter picked is also red?
+        <div class="marks-tag">2 marks</div>
+      </div>
+      <div class="q-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+    </div>
+    <div class="answer-box">
+      <div class="answer-label">Answer</div>
+      <div class="answer-content"><b>4/9</b></div>
+      <div class="answer-working">After removing 1 red: 4 red remain, 9 total remain → P = 4/9</div>
+    </div>
+  </div>
+
+  <div class="q-card" onclick="toggleAnswer(this)">
+    <div class="q-top">
+      <span class="q-badge">Q11</span>
+      <div class="q-text">
+        The probability of picking a yellow sweet from a bag is <b>3/8</b>. There are <b>12</b> yellow sweets.<br>
+        a) How many sweets in total?<br>
+        b) There are also 10 red sweets. What is P(neither yellow nor red)?
+        <div class="marks-tag">4 marks</div>
+      </div>
+      <div class="q-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+    </div>
+    <div class="answer-box">
+      <div class="answer-label">Answer</div>
+      <div class="answer-content"><b>a) 32 sweets</b> &nbsp;&nbsp; <b>b) 10/32 = 5/16</b></div>
+      <div class="answer-working">a) 3/8 = 12/? → ? = 32 &nbsp;|&nbsp; b) 32 − 12 − 10 = 10 remaining → 10/32 = 5/16</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ TOPIC 6: RATIOS ════ -->
+<div class="topic-section topic-6">
+  <div class="topic-header">
+    <div class="topic-num">6</div>
+    <div class="topic-title">Writing &amp; Simplifying Ratios</div>
+  </div>
+
+  <div class="q-card" onclick="toggleAnswer(this)">
+    <div class="q-top">
+      <span class="q-badge">Q12</span>
+      <div class="q-text">
+        Simplify fully: &nbsp; a) <b>36 : 48</b> &nbsp;&nbsp; b) <b>1.5 : 2.5</b> &nbsp;&nbsp; c) <b>250 ml : 2 litres</b>
+        <div class="marks-tag">3 marks</div>
+      </div>
+      <div class="q-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+    </div>
+    <div class="answer-box">
+      <div class="answer-label">Answer</div>
+      <div class="answer-content"><b>a) 3 : 4</b> &nbsp;&nbsp; <b>b) 3 : 5</b> &nbsp;&nbsp; <b>c) 1 : 8</b></div>
+      <div class="answer-working">a) ÷12 &nbsp;|&nbsp; b) ×2 → 3:5 &nbsp;|&nbsp; c) Convert: 250:2000 → ÷250 → 1:8</div>
+    </div>
+  </div>
+
+  <div class="q-card" onclick="toggleAnswer(this)">
+    <div class="q-top">
+      <span class="q-badge">Q13</span>
+      <div class="q-text">
+        Write the ratio <b>45 seconds : 2 minutes</b> in its simplest form.
+        <div class="marks-tag">2 marks</div>
+      </div>
+      <div class="q-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+    </div>
+    <div class="answer-box">
+      <div class="answer-label">Answer</div>
+      <div class="answer-content"><b>3 : 8</b></div>
+      <div class="answer-working">Convert to same units: 45 sec : 120 sec → ÷15 → 3 : 8</div>
+    </div>
+  </div>
+
+  <div class="q-card" onclick="toggleAnswer(this)">
+    <div class="q-top">
+      <span class="q-badge">Q14</span>
+      <div class="q-text">
+        In a class, the ratio of boys to girls is <b>5 : 7</b>.<br>
+        What fraction of the class are boys?
+        <div class="marks-tag">1 mark</div>
+      </div>
+      <div class="q-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+    </div>
+    <div class="answer-box">
+      <div class="answer-label">Answer</div>
+      <div class="answer-content"><b>5/12</b></div>
+      <div class="answer-working">Total parts = 5 + 7 = 12. Boys = 5/12</div>
+    </div>
+  </div>
+
+  <div class="q-card" onclick="toggleAnswer(this)">
+    <div class="q-top">
+      <span class="q-badge">Q15</span>
+      <div class="q-text">
+        Sam's age and Tom's age are in the ratio <b>4 : 7</b>. Tom is <b>9 years older</b> than Sam.<br>How old is Sam?
+        <div class="marks-tag">3 marks</div>
+      </div>
+      <div class="q-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+    </div>
+    <div class="answer-box">
+      <div class="answer-label">Answer</div>
+      <div class="answer-content"><b>12 years old</b></div>
+      <div class="answer-working">Difference = 7 − 4 = 3 parts. 3 parts = 9 years → 1 part = 3. Sam = 4 × 3 = 12</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ TOPIC 7: SEQUENCES ════ -->
+<div class="topic-section topic-7">
+  <div class="topic-header">
+    <div class="topic-num">7</div>
+    <div class="topic-title">Sequences</div>
+  </div>
+
+  <div class="q-card" onclick="toggleAnswer(this)">
+    <div class="q-top">
+      <span class="q-badge">Q16</span>
+      <div class="q-text">
+        Write the next two terms and the rule for each:
+        <div class="visual-wrap">
+          <svg viewBox="0 0 420 90" width="420" height="90">
+            <rect x="0" y="0" width="420" height="90" rx="8" fill="#f0f4f8"/>
+            <text x="15" y="30" font-family="DM Sans" font-size="13" fill="#1B2A4A" font-weight="700">a)</text>
+            <text x="40" y="30" font-family="JetBrains Mono" font-size="14" fill="#2C2C2C">4, &nbsp;11, &nbsp;18, &nbsp;25, &nbsp;__, &nbsp;__</text>
+            <text x="15" y="65" font-family="DM Sans" font-size="13" fill="#1B2A4A" font-weight="700">b)</text>
+            <text x="40" y="65" font-family="JetBrains Mono" font-size="14" fill="#2C2C2C">2, &nbsp;6, &nbsp;18, &nbsp;54, &nbsp;__, &nbsp;__</text>
+          </svg>
+        </div>
+        <div class="marks-tag">4 marks</div>
+      </div>
+      <div class="q-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+    </div>
+    <div class="answer-box">
+      <div class="answer-label">Answer</div>
+      <div class="answer-content"><b>a) 32, 39</b> — add 7 &nbsp;&nbsp; <b>b) 162, 486</b> — multiply by 3</div>
+    </div>
+  </div>
+
+  <div class="q-card" onclick="toggleAnswer(this)">
+    <div class="q-top">
+      <span class="q-badge">Q17</span>
+      <div class="q-text">
+        A sequence starts: <b>3, &nbsp;8, &nbsp;13, &nbsp;18, &nbsp;...</b><br>
+        a) Find the n<sup>th</sup> term rule.<br>
+        b) Find the 40<sup>th</sup> term.<br>
+        c) Is <b>153</b> a term in this sequence? Show your working.
+        <div class="marks-tag">5 marks</div>
+      </div>
+      <div class="q-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+    </div>
+    <div class="answer-box">
+      <div class="answer-label">Answer</div>
+      <div class="answer-content"><b>a) 5n − 2</b> &nbsp;&nbsp; <b>b) 198</b> &nbsp;&nbsp; <b>c) Yes — the 31st term</b></div>
+      <div class="answer-working">a) Common diff = 5 → 5n + ? → 5(1) + ? = 3, ? = −2 → 5n − 2<br>b) 5(40) − 2 = 198<br>c) 5n − 2 = 153 → 5n = 155 → n = 31 ✓ (whole number, so yes)</div>
+    </div>
+  </div>
+
+  <div class="q-card" onclick="toggleAnswer(this)">
+    <div class="q-top">
+      <span class="q-badge">Q18</span>
+      <div class="q-text">
+        The n<sup>th</sup> term of a sequence is <b>n² + 3</b>.<br>
+        a) Write the first 5 terms.<br>
+        b) Is <b>150</b> a term? Show working.
+        <div class="marks-tag">4 marks</div>
+      </div>
+      <div class="q-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+    </div>
+    <div class="answer-box">
+      <div class="answer-label">Answer</div>
+      <div class="answer-content"><b>a) 4, 7, 12, 19, 28</b> &nbsp;&nbsp; <b>b) No</b></div>
+      <div class="answer-working">a) n=1→4, n=2→7, n=3→12, n=4→19, n=5→28<br>b) n² + 3 = 150 → n² = 147 → √147 ≈ 12.12 (not a whole number, so No)</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ TOPIC 8: PROPORTION ════ -->
+<div class="topic-section topic-8">
+  <div class="topic-header">
+    <div class="topic-num">8</div>
+    <div class="topic-title">Proportion</div>
+  </div>
+
+  <div class="q-card" onclick="toggleAnswer(this)">
+    <div class="q-top">
+      <span class="q-badge">Q19</span>
+      <div class="q-text">
+        This recipe makes <b>8 flapjacks</b>:
+        <table class="recipe-table">
+          <tr><th>Ingredient</th><th>Amount</th></tr>
+          <tr><td>Oats</td><td>240 g</td></tr>
+          <tr><td>Butter</td><td>120 g</td></tr>
+          <tr><td>Syrup</td><td>80 ml</td></tr>
+          <tr><td>Sugar</td><td>40 g</td></tr>
+        </table>
+        How much of each ingredient for <b>14 flapjacks</b>?
+        <div class="marks-tag">3 marks</div>
+      </div>
+      <div class="q-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+    </div>
+    <div class="answer-box">
+      <div class="answer-label">Answer</div>
+      <div class="answer-content"><b>Oats 420g, Butter 210g, Syrup 140ml, Sugar 70g</b></div>
+      <div class="answer-working">Scale factor = 14/8 = 1.75. Multiply each by 1.75.</div>
+    </div>
+  </div>
+
+  <div class="q-card" onclick="toggleAnswer(this)">
+    <div class="q-top">
+      <span class="q-badge">Q20</span>
+      <div class="q-text">
+        You have <b>500g oats</b>, <b>300g butter</b>, <b>200ml syrup</b>, and <b>100g sugar</b>.<br>
+        What is the maximum number of flapjacks you can make from the recipe above?
+        <div class="marks-tag">4 marks</div>
+      </div>
+      <div class="q-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+    </div>
+    <div class="answer-box">
+      <div class="answer-label">Answer</div>
+      <div class="answer-content"><b>16 flapjacks</b> (limited by oats)</div>
+      <div class="answer-working">Oats: 500/240 × 8 = 16.7 → 16 | Butter: 300/120 × 8 = 20 | Syrup: 200/80 × 8 = 20 | Sugar: 100/40 × 8 = 20. Minimum is oats → 16.</div>
+    </div>
+  </div>
+
+  <div class="q-card" onclick="toggleAnswer(this)">
+    <div class="q-top">
+      <span class="q-badge">Q21</span>
+      <div class="q-text">
+        £1 = <b>$1.25</b> &nbsp;&nbsp; £1 = <b>€1.15</b> &nbsp;&nbsp; £1 = <b>4.70 AED</b><br><br>
+        Convert: &nbsp; a) <b>£56</b> to dollars &nbsp;&nbsp; b) <b>€207</b> to pounds
+        <div class="marks-tag">2 marks</div>
+      </div>
+      <div class="q-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+    </div>
+    <div class="answer-box">
+      <div class="answer-label">Answer</div>
+      <div class="answer-content"><b>a) $70</b> &nbsp;&nbsp; <b>b) £180</b></div>
+      <div class="answer-working">a) 56 × 1.25 = $70 &nbsp;|&nbsp; b) 207 ÷ 1.15 = £180</div>
+    </div>
+  </div>
+
+  <div class="q-card" onclick="toggleAnswer(this)">
+    <div class="q-top">
+      <span class="q-badge">Q22</span>
+      <div class="q-text">
+        A phone costs <b>$625</b> in the USA, <b>€575</b> in France, and <b>2,350 AED</b> in Dubai.<br>
+        Convert all to pounds. Where is the phone cheapest?
+        <div class="marks-tag">4 marks</div>
+      </div>
+      <div class="q-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+    </div>
+    <div class="answer-box">
+      <div class="answer-label">Answer</div>
+      <div class="answer-content"><b>USA: £500 &nbsp;|&nbsp; France: £500 &nbsp;|&nbsp; Dubai: £500</b> — all the same!</div>
+      <div class="answer-working">625 ÷ 1.25 = £500 &nbsp;|&nbsp; 575 ÷ 1.15 = £500 &nbsp;|&nbsp; 2350 ÷ 4.70 = £500. All equal — accept any stated.</div>
+    </div>
+  </div>
+
+  <div class="q-card" onclick="toggleAnswer(this)">
+    <div class="q-top">
+      <span class="q-badge">Q23</span>
+      <div class="q-text">
+        5 pens cost <b>£3.75</b>.<br>
+        a) How much do 8 pens cost?<br>
+        b) How many pens can you buy with <b>£12</b>?
+        <div class="marks-tag">3 marks</div>
+      </div>
+      <div class="q-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+    </div>
+    <div class="answer-box">
+      <div class="answer-label">Answer</div>
+      <div class="answer-content"><b>a) £6.00</b> &nbsp;&nbsp; <b>b) 16 pens</b></div>
+      <div class="answer-working">1 pen = 3.75 ÷ 5 = £0.75. a) 8 × 0.75 = £6.00 &nbsp;|&nbsp; b) 12 ÷ 0.75 = 16</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ TOPIC 9: SHARING IN RATIO ════ -->
+<div class="topic-section topic-9">
+  <div class="topic-header">
+    <div class="topic-num">9</div>
+    <div class="topic-title">Sharing in a Ratio</div>
+  </div>
+
+  <div class="q-card" onclick="toggleAnswer(this)">
+    <div class="q-top">
+      <span class="q-badge">Q24</span>
+      <div class="q-text">
+        Share <b>£108</b> in the ratio <b>4 : 5</b>.
+        <div class="marks-tag">3 marks</div>
+      </div>
+      <div class="q-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+    </div>
+    <div class="answer-box">
+      <div class="answer-label">Answer</div>
+      <div class="answer-content"><b>£48 and £60</b></div>
+      <div class="answer-working">4 + 5 = 9 parts. 108 ÷ 9 = £12 per part. → 4 × 12 = £48, 5 × 12 = £60</div>
+    </div>
+  </div>
+
+  <div class="q-card" onclick="toggleAnswer(this)">
+    <div class="q-top">
+      <span class="q-badge">Q25</span>
+      <div class="q-text">
+        Share <b>240 marbles</b> in the ratio <b>3 : 5 : 4</b>.
+        <div class="marks-tag">3 marks</div>
+      </div>
+      <div class="q-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+    </div>
+    <div class="answer-box">
+      <div class="answer-label">Answer</div>
+      <div class="answer-content"><b>60, 100, and 80</b></div>
+      <div class="answer-working">3+5+4 = 12 parts. 240 ÷ 12 = 20. → 60, 100, 80</div>
+    </div>
+  </div>
+
+  <div class="q-card" onclick="toggleAnswer(this)">
+    <div class="q-top">
+      <span class="q-badge">Q26</span>
+      <div class="q-text">
+        Amira and Bilal share money in the ratio <b>3 : 8</b>.<br>Bilal gets <b>£45 more</b> than Amira.<br>
+        a) How much does each person get?<br>
+        b) How much do they share in total?
+        <div class="marks-tag">4 marks</div>
+      </div>
+      <div class="q-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+    </div>
+    <div class="answer-box">
+      <div class="answer-label">Answer</div>
+      <div class="answer-content"><b>a) Amira: £27, Bilal: £72</b> &nbsp;&nbsp; <b>b) £99 total</b></div>
+      <div class="answer-working">Difference = 8 − 3 = 5 parts. 5 parts = £45 → 1 part = £9. Amira = 3×9 = 27, Bilal = 8×9 = 72. Total = 11×9 = 99</div>
+    </div>
+  </div>
+
+  <div class="q-card" onclick="toggleAnswer(this)">
+    <div class="q-top">
+      <span class="q-badge">Q27</span>
+      <div class="q-text">
+        Red, blue, and green beads are in a jar in the ratio <b>4 : 5 : 3</b>. There are <b>35 blue beads</b>.<br>
+        a) How many beads in total?<br>
+        b) 14 more green beads are added. Write the new ratio in simplest form.
+        <div class="marks-tag">4 marks</div>
+      </div>
+      <div class="q-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+    </div>
+    <div class="answer-box">
+      <div class="answer-label">Answer</div>
+      <div class="answer-content"><b>a) 84 beads</b> &nbsp;&nbsp; <b>b) 4 : 5 : 5</b></div>
+      <div class="answer-working">a) 5 parts = 35 → 1 part = 7 → total = 12 × 7 = 84<br>b) R=28, B=35, G=21+14=35 → 28:35:35 → ÷7 → 4:5:5</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ TOPIC 10: COORDINATES ════ -->
+<div class="topic-section topic-10">
+  <div class="topic-header">
+    <div class="topic-num">10</div>
+    <div class="topic-title">Coordinates, Midpoints &amp; Straight Line Graphs</div>
+  </div>
+
+  <div class="q-card" onclick="toggleAnswer(this)">
+    <div class="q-top">
+      <span class="q-badge">Q28</span>
+      <div class="q-text">
+        <div class="visual-wrap">
+          <svg viewBox="0 0 320 320" width="300" height="300">
+            <!-- Grid -->
+            <rect x="0" y="0" width="320" height="320" rx="8" fill="#f8f7f4"/>
+            <g stroke="#e0ddd8" stroke-width="0.5">
+              <line x1="40" y1="20" x2="40" y2="300"/><line x1="80" y1="20" x2="80" y2="300"/>
+              <line x1="120" y1="20" x2="120" y2="300"/><line x1="160" y1="20" x2="160" y2="300"/>
+              <line x1="200" y1="20" x2="200" y2="300"/><line x1="240" y1="20" x2="240" y2="300"/>
+              <line x1="280" y1="20" x2="280" y2="300"/>
+              <line x1="20" y1="40" x2="300" y2="40"/><line x1="20" y1="80" x2="300" y2="80"/>
+              <line x1="20" y1="120" x2="300" y2="120"/><line x1="20" y1="160" x2="300" y2="160"/>
+              <line x1="20" y1="200" x2="300" y2="200"/><line x1="20" y1="240" x2="300" y2="240"/>
+              <line x1="20" y1="280" x2="300" y2="280"/>
+            </g>
+            <!-- Axes -->
+            <line x1="160" y1="20" x2="160" y2="300" stroke="#1B2A4A" stroke-width="1.5"/>
+            <line x1="20" y1="160" x2="300" y2="160" stroke="#1B2A4A" stroke-width="1.5"/>
+            <!-- Axis labels -->
+            <text x="290" y="155" font-family="DM Sans" font-size="12" fill="#1B2A4A" font-weight="700">x</text>
+            <text x="165" y="30" font-family="DM Sans" font-size="12" fill="#1B2A4A" font-weight="700">y</text>
+            <!-- Tick labels -->
+            <text x="80" y="175" font-family="JetBrains Mono" font-size="9" fill="#888" text-anchor="middle">−2</text>
+            <text x="120" y="175" font-family="JetBrains Mono" font-size="9" fill="#888" text-anchor="middle">−1</text>
+            <text x="200" y="175" font-family="JetBrains Mono" font-size="9" fill="#888" text-anchor="middle">1</text>
+            <text x="240" y="175" font-family="JetBrains Mono" font-size="9" fill="#888" text-anchor="middle">2</text>
+            <text x="280" y="175" font-family="JetBrains Mono" font-size="9" fill="#888" text-anchor="middle">3</text>
+            <text x="150" y="123" font-family="JetBrains Mono" font-size="9" fill="#888" text-anchor="end">1</text>
+            <text x="150" y="83" font-family="JetBrains Mono" font-size="9" fill="#888" text-anchor="end">2</text>
+            <text x="150" y="43" font-family="JetBrains Mono" font-size="9" fill="#888" text-anchor="end">3</text>
+            <text x="150" y="203" font-family="JetBrains Mono" font-size="9" fill="#888" text-anchor="end">−1</text>
+            <text x="150" y="243" font-family="JetBrains Mono" font-size="9" fill="#888" text-anchor="end">−2</text>
+            <!-- Lines -->
+            <line x1="240" y1="20" x2="240" y2="300" stroke="#E07A5F" stroke-width="2.5" stroke-dasharray="6,4"/>
+            <line x1="20" y1="120" x2="300" y2="120" stroke="#3D7EAA" stroke-width="2.5" stroke-dasharray="6,4"/>
+            <!-- Labels -->
+            <text x="248" y="38" font-family="DM Sans" font-size="11" fill="#E07A5F" font-weight="700">Line A</text>
+            <text x="25" y="113" font-family="DM Sans" font-size="11" fill="#3D7EAA" font-weight="700">Line B</text>
+          </svg>
+        </div>
+        Write the equation of: &nbsp; a) <b>Line A</b> (red) &nbsp;&nbsp; b) <b>Line B</b> (blue)<br>
+        c) State whether each is horizontal or vertical.
+        <div class="marks-tag">4 marks</div>
+      </div>
+      <div class="q-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+    </div>
+    <div class="answer-box">
+      <div class="answer-label">Answer</div>
+      <div class="answer-content"><b>a) x = 2 (vertical)</b> &nbsp;&nbsp; <b>b) y = 1 (horizontal)</b></div>
+      <div class="answer-working">Line A passes through x = 2 for all y values → vertical. Line B passes through y = 1 for all x values → horizontal.</div>
+    </div>
+  </div>
+
+  <div class="q-card" onclick="toggleAnswer(this)">
+    <div class="q-top">
+      <span class="q-badge">Q29</span>
+      <div class="q-text">
+        The midpoint of <b>A</b> and <b>B(10, −2)</b> is <b>M(4, 5)</b>.<br>Find the coordinates of point A.
+        <div class="marks-tag">3 marks</div>
+      </div>
+      <div class="q-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+    </div>
+    <div class="answer-box">
+      <div class="answer-label">Answer</div>
+      <div class="answer-content"><b>A = (−2, 12)</b></div>
+      <div class="answer-working">(Ax + 10)/2 = 4 → Ax = −2 &nbsp;|&nbsp; (Ay + (−2))/2 = 5 → Ay = 12</div>
+    </div>
+  </div>
+
+  <div class="q-card" onclick="toggleAnswer(this)">
+    <div class="q-top">
+      <span class="q-badge">Q30</span>
+      <div class="q-text">
+        A square has sides along <b>x = −1</b>, <b>x = 5</b>, and <b>y = 2</b>.
+        <div class="visual-wrap">
+          <svg viewBox="0 0 320 280" width="300" height="260">
+            <rect x="0" y="0" width="320" height="280" rx="8" fill="#f8f7f4"/>
+            <!-- Grid -->
+            <g stroke="#e8e5e0" stroke-width="0.4">
+              <line x1="40" y1="15" x2="40" y2="265"/><line x1="80" y1="15" x2="80" y2="265"/>
+              <line x1="120" y1="15" x2="120" y2="265"/><line x1="160" y1="15" x2="160" y2="265"/>
+              <line x1="200" y1="15" x2="200" y2="265"/><line x1="240" y1="15" x2="240" y2="265"/>
+              <line x1="280" y1="15" x2="280" y2="265"/>
+              <line x1="20" y1="25" x2="300" y2="25"/><line x1="20" y1="65" x2="300" y2="65"/>
+              <line x1="20" y1="105" x2="300" y2="105"/><line x1="20" y1="145" x2="300" y2="145"/>
+              <line x1="20" y1="185" x2="300" y2="185"/><line x1="20" y1="225" x2="300" y2="225"/>
+            </g>
+            <!-- Axes -->
+            <line x1="120" y1="15" x2="120" y2="265" stroke="#1B2A4A" stroke-width="1.2"/>
+            <line x1="20" y1="185" x2="300" y2="185" stroke="#1B2A4A" stroke-width="1.2"/>
+            <!-- Known lines -->
+            <line x1="80" y1="15" x2="80" y2="265" stroke="#7B5EA7" stroke-width="2" stroke-dasharray="6,4"/>
+            <line x1="240" y1="15" x2="240" y2="265" stroke="#7B5EA7" stroke-width="2" stroke-dasharray="6,4"/>
+            <line x1="20" y1="145" x2="300" y2="145" stroke="#E07A5F" stroke-width="2" stroke-dasharray="6,4"/>
+            <!-- Mystery line -->
+            <line x1="20" y1="25" x2="300" y2="25" stroke="#5B8C5A" stroke-width="2" stroke-dasharray="3,5"/>
+            <!-- Labels -->
+            <text x="68" y="260" font-family="DM Sans" font-size="9" fill="#7B5EA7" font-weight="600">x=−1</text>
+            <text x="244" y="260" font-family="DM Sans" font-size="9" fill="#7B5EA7" font-weight="600">x=5</text>
+            <text x="260" y="140" font-family="DM Sans" font-size="9" fill="#E07A5F" font-weight="600">y=2</text>
+            <text x="260" y="20" font-family="DM Sans" font-size="9" fill="#5B8C5A" font-weight="600">y = ?</text>
+            <!-- Axis ticks -->
+            <text x="80" y="198" font-family="JetBrains Mono" font-size="8" fill="#888" text-anchor="middle">−1</text>
+            <text x="160" y="198" font-family="JetBrains Mono" font-size="8" fill="#888" text-anchor="middle">1</text>
+            <text x="200" y="198" font-family="JetBrains Mono" font-size="8" fill="#888" text-anchor="middle">3</text>
+            <text x="240" y="198" font-family="JetBrains Mono" font-size="8" fill="#888" text-anchor="middle">5</text>
+          </svg>
+        </div>
+        a) Find the equation of the fourth side.<br>
+        b) Write all four vertices.<br>
+        c) Find the midpoint where the diagonals cross.
+        <div class="marks-tag">5 marks</div>
+      </div>
+      <div class="q-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+    </div>
+    <div class="answer-box">
+      <div class="answer-label">Answer</div>
+      <div class="answer-content">
+        <b>a) y = 8</b><br>
+        <b>b) (−1, 2), (5, 2), (5, 8), (−1, 8)</b><br>
+        <b>c) (2, 5)</b>
+      </div>
+      <div class="answer-working">a) Side length = 5 − (−1) = 6 → top = 2 + 6 = 8 → y = 8<br>b) Corners where the four lines meet<br>c) Midpoint of diagonal: ((−1+5)/2, (2+8)/2) = (2, 5)</div>
+    </div>
+  </div>
+</div>
+
+<div class="controls">
+  <button class="btn btn-primary" onclick="revealAll()">Reveal All Answers</button>
+  <button class="btn btn-outline" onclick="hideAll()">Hide All Answers</button>
+</div>
+
+</div><!-- container -->
+
+<div class="score-strip">
+  Revealed: <span id="scoreText">0</span> / 30 &nbsp;&nbsp;|&nbsp;&nbsp; Total marks: <span>93</span>
+</div>
+
+<script>
+let revealed = 0;
+const total = 30;
+
+function toggleAnswer(card) {
+  const wasRevealed = card.classList.contains('revealed');
+  card.classList.toggle('revealed');
+  if (wasRevealed) {
+    revealed = Math.max(0, revealed - 1);
+  } else {
+    revealed++;
+  }
+  updateProgress();
+}
+
+function revealAll() {
+  document.querySelectorAll('.q-card').forEach(c => {
+    if (!c.classList.contains('revealed')) {
+      c.classList.add('revealed');
+    }
+  });
+  revealed = total;
+  updateProgress();
+}
+
+function hideAll() {
+  document.querySelectorAll('.q-card').forEach(c => c.classList.remove('revealed'));
+  revealed = 0;
+  updateProgress();
+}
+
+function updateProgress() {
+  const pct = (revealed / total) * 100;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent = revealed + ' / ' + total + ' revealed';
+  document.getElementById('scoreText').textContent = revealed;
+}
+</script>
+
+</body>
+</html>
